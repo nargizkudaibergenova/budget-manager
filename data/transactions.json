@@ -1,0 +1,10 @@
+[
+    {
+        "id": "T006",
+        "date": "2026-09-09",
+        "kind": "expense",
+        "category": "food",
+        "amount": 25.0,
+        "currency": "EUR"
+    }
+]
