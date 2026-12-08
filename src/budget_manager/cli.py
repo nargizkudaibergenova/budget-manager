@@ -1,5 +1,19 @@
 import argparse
 
+
+from pathlib import Path
+
+from .analysis import (
+    load_transactions as load_csv_transactions,
+    validate_transactions,
+    get_overview,
+    get_monthly_summary,
+    get_category_ranking,
+    get_category_percentages,
+    filter_transactions,
+    export_transactions,
+)
+
 from .models import Transaction
 from .services import add_transaction, calculate_summary, filter_by_category
 from .storage import load_transactions, save_transactions
@@ -36,6 +50,24 @@ def main():
     # Filter command
     filter_cmd = commands.add_parser("filter")
     filter_cmd.add_argument("category")
+
+
+    # Pandas analysis commands
+    commands.add_parser("overview")
+    commands.add_parser("monthly")
+    commands.add_parser("ranking")
+    commands.add_parser("percentages")
+
+    # Filter CSV transactions
+    csv_filter = commands.add_parser("filter-csv")
+    csv_filter.add_argument("--category", default=None)
+    csv_filter.add_argument("--month", default=None)
+
+    # Export transactions
+    export_cmd = commands.add_parser("export")
+    export_cmd.add_argument("output")
+    export_cmd.add_argument("--month", default=None)
+    export_cmd.add_argument("--category", default=None)
 
     args = parser.parse_args()
 
@@ -79,6 +111,47 @@ def main():
 
             for t in results:
                 print(t)
+
+        elif args.command == "overview":
+            df = load_csv_transactions("data/sample_transactions.csv")
+            valid, invalid = validate_transactions(df)
+            print(get_overview(valid).to_string(index=False))
+
+        elif args.command == "monthly":
+            df = load_csv_transactions("data/sample_transactions.csv")
+            valid, invalid = validate_transactions(df)
+            print(get_monthly_summary(valid).to_string(index=False))
+
+        elif args.command == "ranking":
+            df = load_csv_transactions("data/sample_transactions.csv")
+            valid, invalid = validate_transactions(df)
+            print(get_category_ranking(valid).to_string(index=False))
+
+        elif args.command == "percentages":
+            df = load_csv_transactions("data/sample_transactions.csv")
+            valid, invalid = validate_transactions(df)
+            print(get_category_percentages(valid).to_string(index=False))
+
+        elif args.command == "filter-csv":
+            df = load_csv_transactions("data/sample_transactions.csv")
+            valid, invalid = validate_transactions(df)
+            results = filter_transactions(
+                valid,
+                category=args.category,
+                month=args.month
+            )
+            print(results.to_string(index=False))
+
+        elif args.command == "export":
+            df = load_csv_transactions("data/sample_transactions.csv")
+            valid, invalid = validate_transactions(df)
+            results = filter_transactions(
+                valid,
+                category=args.category,
+                month=args.month
+            )
+            export_transactions(results, args.output)
+            print(f"Export successful! Exported {len(results)} rows.")
 
     except (ValueError, OSError) as error:
         print(f"Error: {error}")

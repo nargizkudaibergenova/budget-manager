@@ -1,0 +1,5 @@
+id,date,kind,category,amount,currency
+T101,2026-09-10,expense,food,25.00,EUR
+T101,2026-09-11,income,salary,1500.00,EUR
+T103,not-a-date,expense,transport,30.00,EUR
+T104,2026-09-13,expense,shopping,not-a-number,EUR

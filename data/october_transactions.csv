@@ -1,0 +1,13 @@
+id,date,kind,category,amount,currency
+T013,2026-10-02,income,other,2800.0,EUR
+T014,2026-10-03,expense,food,55.0,EUR
+T015,2026-10-05,expense,housing,900.0,EUR
+T016,2026-10-08,expense,transport,40.0,EUR
+T017,2026-10-10,expense,shopping,120.0,EUR
+T018,2026-10-14,expense,entertainment,45.0,EUR
+T019,2026-10-17,income,other,400.0,EUR
+T020,2026-10-20,expense,health,80.0,EUR
+T021,2026-10-23,expense,food,35.0,EUR
+T022,2026-10-26,expense,education,200.0,EUR
+T023,2026-10-28,expense,transport,28.0,EUR
+T024,2026-10-30,expense,shopping,75.0,EUR
